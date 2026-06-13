@@ -1,0 +1,11 @@
+# 编译产物
+*.exe
+
+# 日志文件
+logs/
+
+# IDE统计
+.VSCodeCounter/
+
+# 调试信息
+debug_info.txt
