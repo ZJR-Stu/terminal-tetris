@@ -9,3 +9,6 @@ logs/
 
 # 调试信息
 debug_info.txt
+
+# 暂时用不到的外部库
+include/
