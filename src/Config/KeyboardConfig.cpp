@@ -1,20 +1,19 @@
 #include "config/KeyboardConfig.h"
-#include <fstream>
+#include "utils/ini-tools/ini-tools.h"
 #include "Utils/FileUtils.h"
-// #include "../../include/cpp/INIReader.h"
 
 //"CannotFind" & "CannotRead" for error return value 
 std::string read_keyboardconfig_str(std::string targetSection, std::string targetKey){
-    INIReader KeyboardConfigINI(get_filepath("KeyboardConfig"));
+    IniFile KeyboardConfigINI(get_filepath("KeyboardConfig"));
     
     if(KeyboardConfigINI.ParseError()){
         write_in_logs("Cannot read file " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
         return "CannotRead";
     }
 
-    std::string tmpValue = KeyboardConfigINI.Get(targetSection, targetKey, "Cannot Find");
+    std::string tmpValue = KeyboardConfigINI.searchSectionValue(targetSection, targetKey);
 
-    if(tmpValue == "Cannot Find"){
+    if(tmpValue == "can't find key" || tmpValue == "can't find section"){
         write_in_logs("Cannot find target Value " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
         return "CannotFind";
     }
@@ -27,15 +26,18 @@ void clear_keyboardconfig(){
 }
 
 void write_keyboardconfig(KeyboardConfig targetConfig){
-    std::ofstream file(get_filepath("KeyboardConfig"), std::ios::app);
-    
-    if(file.is_open()){
-        file << "[" + targetConfig.section + "]\n";
-        file << "Rotate = " + targetConfig.rotate + "\n";
-        file << "Left = " + targetConfig.left + "\n";
-        file << "Right = " + targetConfig.right + "\n";
-        file << "Down = " + targetConfig.down + "\n";
-        file << "FastDown = " + targetConfig.fastdown + "\n";
-        file << "Pause = " + targetConfig.pause + "\n\n";
+    IniFile KeyboardConfigINI(get_filepath("KeyboardConfig"));
+
+    if(KeyboardConfigINI.ParseError()){
+        write_in_logs("Cannot write in file " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
+        return;
     }
+
+    KeyboardConfigINI.addSection(targetConfig.section);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "Rotate", targetConfig.rotate);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "Left", targetConfig.left);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "Right", targetConfig.right);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "Down", targetConfig.rotate);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "FastDown", targetConfig.fastdown);
+    KeyboardConfigINI.addSectionValue(targetConfig.section, "Pause", targetConfig.pause);
 }

@@ -33,6 +33,7 @@ void IniFile::iniInitialize(std::string filePath) {
     std::ifstream in_file(filePath, std::ios::in);
     if (!in_file.is_open()) {
         write_in_debug_logs("Can't open file at " + filePath + ", please check if it's correct!");
+        parseError = true;
         return;
     }
 
@@ -126,7 +127,7 @@ std::string IniFile::searchSectionValue(std::string sectionName, std::string key
     } else if (flag == 1) {
         return "can't find key";
     } else {
-        return "can't find value";
+        return "can't find section";
     }
 }
 

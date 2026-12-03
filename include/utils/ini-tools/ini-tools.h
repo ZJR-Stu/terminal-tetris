@@ -35,6 +35,8 @@ class IniFile {
     std::vector<Section> mainConfig;
     std::string filePath;
 
+    bool parseError = false;
+
     std::string getStr();
 
     std::vector<KV>::iterator getGlobalKeyIterator(std::string key, short &flag);
@@ -48,6 +50,7 @@ public:
     IniFile(std::string filePath) { iniInitialize(filePath); }      // 根据读入文件初始化
     void iniInitialize(std::string filePath);                       // 根据读入文件初始化
     void flash();                                                   // 根据目前状态更新文件数据
+    bool ParseError() { return parseError; }
 
     // for checking data
     std::string searchGlobalValue(std::string key);
