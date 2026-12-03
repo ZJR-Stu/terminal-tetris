@@ -53,9 +53,9 @@ void IniFile::iniInitialize(std::string filePath) {
         it = str.find('=');
         if (it != str.npos) {
             if (inSection) {
-                sec.config.push_back(KV(str.substr(0, it - 1), str.substr(it + 2)));
+                sec.config.push_back(KV(str.substr(0, it - 1), str.substr(it + 2, str.find(' ', it + 2) - it - 2)));
             } else {
-                globalConfig.push_back(KV(str.substr(0, it - 1), str.substr(it + 2)));
+                globalConfig.push_back(KV(str.substr(0, it - 1), str.substr(it + 2, str.find(' ', it + 2) - it - 2)));
             }
         }
     }
@@ -68,4 +68,26 @@ void IniFile::flash() {
         return;
 
     out_file << getStr();
+}
+
+// if can't find key, return "can't find key"
+std::string IniFile::searchGlobalValue(std::string key) const {
+    for (auto globalKV : globalConfig) {
+        if (globalKV.key == key)
+            return globalKV.value;
+    }
+    return "can't find key";
+}
+
+// if can't find section, return "can't find section". if can't find key, return "can't find key"
+std::string IniFile::searchSectionValue(std::string sectionName, std::string key) const {
+    for (auto section : mainConfig) {
+        if (section.sectionName == sectionName) {
+            for (auto kv : section.config) 
+                if (kv.key == key)
+                    return kv.value;
+            return "can't find key";
+        }
+    }
+    return "can't find section";
 }

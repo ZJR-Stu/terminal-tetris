@@ -41,4 +41,8 @@ public:
     IniFile(std::string filePath) { iniInitialize(filePath); }      // 根据读入文件初始化
     void iniInitialize(std::string filePath);                       // 根据读入文件初始化
     void flash();                                                   // 根据目前状态更新文件数据
+
+    // for checking data
+    std::string searchGlobalValue(std::string key) const;
+    std::string searchSectionValue(std::string sectionName, std::string key) const;
 };
