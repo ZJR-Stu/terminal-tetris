@@ -1,3 +1,0 @@
-E:/MyCode/MyProject/Tetris/build/CMakeFiles/terminal-tetris.dir
-E:/MyCode/MyProject/Tetris/build/CMakeFiles/ALL_BUILD.dir
-E:/MyCode/MyProject/Tetris/build/CMakeFiles/ZERO_CHECK.dir
