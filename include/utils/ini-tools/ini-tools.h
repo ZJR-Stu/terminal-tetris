@@ -33,7 +33,7 @@ class IniFile {
 
     std::vector<KV> globalConfig;
     std::vector<Section> mainConfig;
-    std::string filePath;
+    std::string m_filePath;
 
     bool parseError = false;
 

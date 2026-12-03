@@ -1,6 +1,9 @@
 #pragma once
 #include <ctime>
 
+#include "core/Board.h"
+#include "core/Piece.h"
+
 const int down_delay[5] = {1000, 700, 400, 200, 100};
 const int down_delay_score[4] = {1000, 5000, 40000, 100000};
 const int frame_time = 20;
@@ -25,7 +28,7 @@ public:
     int start_x, start_y;
     clock_t last_update_time;
     clock_t timer;
-    int score;
+    int m_score;
     bool running;
 
     void init();

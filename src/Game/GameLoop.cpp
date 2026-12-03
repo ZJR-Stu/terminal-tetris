@@ -21,7 +21,7 @@ void game::init(){
     running = true;
     last_update_time = 0;
     timer = 0;
-    score = 0;
+    m_score = 0;
 }
 
 //game类生成函数
@@ -77,8 +77,8 @@ void game::game_loop(){
     }
 
     game_end(start_x + 4, start_y + 10);
-    int digit = log10(score) + 1;
-    paint_info(start_x + 4 + 27 - digit, start_y + 10 + 4, score, WHITE);
+    int digit = log10(m_score) + 1;
+    paint_info(start_x + 4 + 27 - digit, start_y + 10 + 4, m_score, WHITE);
 
     wait_until_kbhit();
 
@@ -138,7 +138,7 @@ int game::get_down_delay_time(int score){
 void game::update_game(bool &block_botton, bool &changed_flag){
     timer = clock();
 
-    if (timer - last_update_time >= get_down_delay_time(score)){
+    if (timer - last_update_time >= get_down_delay_time(m_score)){
         game_piece.go_down();
         changed_flag = true;
         last_update_time = clock();
@@ -296,7 +296,7 @@ void game::eliminate_board_block(){
         }
     }
     if (cnt != 0) {
-        score += 25 * cnt * (cnt + 3);
+        m_score += 25 * cnt * (cnt + 3);
         redraw_the_board();
         update_score();
     }
@@ -320,10 +320,10 @@ void game::redraw_the_board(){
 
 //更新score显示
 void game::update_score(){
-    if (score == 0)
+    if (m_score == 0)
         return;
-    int digit = log10(score) + 1;
-    paint_info(start_x + score_pos[0] - digit, start_y + score_pos[1], score, WHITE);
+    int digit = log10(m_score) + 1;
+    paint_info(start_x + score_pos[0] - digit, start_y + score_pos[1], m_score, WHITE);
     return;
 }
 

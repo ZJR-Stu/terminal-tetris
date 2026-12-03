@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include "utils/ConsoleUtils.h"
 
 #pragma comment(lib, "shell32.lib")
 

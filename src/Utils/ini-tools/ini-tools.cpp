@@ -29,7 +29,7 @@ IniFile::~IniFile() {
 }
 
 void IniFile::iniInitialize(std::string filePath) {
-    this->filePath = filePath;
+    this->m_filePath = filePath;
     std::ifstream in_file(filePath, std::ios::in);
     if (!in_file.is_open()) {
         write_in_debug_logs("Can't open file at " + filePath + ", please check if it's correct!");
@@ -64,7 +64,7 @@ void IniFile::iniInitialize(std::string filePath) {
 }
 
 void IniFile::flash() {
-    std::ofstream out_file(filePath, std::ios::out);
+    std::ofstream out_file(m_filePath, std::ios::out);
     if (!out_file.is_open()) 
         return;
 

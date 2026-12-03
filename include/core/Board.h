@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include "utils/ConsoleUtils.h"
+#include "utils/FileUtils.h"
 
 const int BOARD_X = 10;
 const int BOARD_Y = 20;
