@@ -10,7 +10,7 @@
 data/                       # 存储的数据
 ├── config/                 # 保存的键盘配置
 └── users/                  # 用户数据（得分等）
-include/                    # 包含的外部库
+include/                    # 包含的库
 src/                        # 源代码
 ├── Config/                 # 配置部分
 ├── Core/                   # 棋盘和物块
@@ -19,14 +19,17 @@ src/                        # 源代码
 ```
 
 ## 三、构建
-本项目没有使用 CMake 等构建工具，通过运行下面的命令手动编译。
+本项目使用 CMake 构建工具，通过运行下面的命令编译。
 ```bash
-g++ include/ini.c include/cpp/INIReader.cpp src/Config/KeyboardConfig.cpp src/main.cpp src/Utils/FileUtils.cpp src/Utils/ConsoleUtils.cpp src/Core/Board.cpp src/Core/Piece.cpp src/Game/GameLoop.cpp src/Game/Game.cpp src/Game/GameMenu.cpp -static -o "Tetris v1.0.exe"
+cmake -S . -B build
+cmake --build build
 ```
 
-编译后输入命令运行 `Tetris v1.0.exe`
+两条命令在 `build.bat` 有包装，因此直接运行下面命令也可以构建。
 ```bash
-Tetris v1.0.exe
+build
 ```
 
-## 四、
+---
+
+to be continued......
