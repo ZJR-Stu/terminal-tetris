@@ -26,6 +26,9 @@ class IniFile {
             sectionName.clear();
             config.clear();
         }
+
+        Section() {}
+        Section(std::string sectionName) : sectionName(sectionName) {}
     };
 
     std::vector<KV> globalConfig;
@@ -33,6 +36,10 @@ class IniFile {
     std::string filePath;
 
     std::string getStr();
+
+    std::vector<KV>::iterator getGlobalKeyIterator(std::string key, short &flag);
+    std::vector<KV>::iterator getSectionKeyIterator(std::string sectionName, std::string key, short &flag);
+    std::vector<Section>::iterator getSectionIterator(std::string sectionName, short &flag);
 
 public:
     IniFile() = default;
@@ -43,6 +50,16 @@ public:
     void flash();                                                   // 根据目前状态更新文件数据
 
     // for checking data
-    std::string searchGlobalValue(std::string key) const;
-    std::string searchSectionValue(std::string sectionName, std::string key) const;
+    std::string searchGlobalValue(std::string key);
+    std::string searchSectionValue(std::string sectionName, std::string key);
+
+    // for editing data
+    void setGlobalValue(std::string key, std::string value);
+    void setSectionValue(std::string sectionName, std::string key, std::string value);
+    void addGlobalValue(std::string key, std::string value);
+    void addSectionValue(std::string sectionName, std::string key, std::string value);
+    void addSection(std::string sectionName);
+    void deleteGlobalKey(std::string key);
+    void deleteSectionKey(std::string sectionName, std::string key);
+    void deleteSection(std::string sectionName);
 };

@@ -70,24 +70,128 @@ void IniFile::flash() {
     out_file << getStr();
 }
 
-// if can't find key, return "can't find key"
-std::string IniFile::searchGlobalValue(std::string key) const {
-    for (auto globalKV : globalConfig) {
-        if (globalKV.key == key)
-            return globalKV.value;
-    }
-    return "can't find key";
+std::vector<IniFile::KV>::iterator IniFile::getGlobalKeyIterator(std::string key, short &flag) {
+    flag = 1; // can't find
+    auto globalKV = globalConfig.begin();
+    for (; globalKV != globalConfig.end(); ++globalKV) 
+        if (globalKV->key == key) {
+            flag = 0;
+            break;
+        }
+    return globalKV;
 }
 
-// if can't find section, return "can't find section". if can't find key, return "can't find key"
-std::string IniFile::searchSectionValue(std::string sectionName, std::string key) const {
-    for (auto section : mainConfig) {
-        if (section.sectionName == sectionName) {
-            for (auto kv : section.config) 
-                if (kv.key == key)
-                    return kv.value;
-            return "can't find key";
-        }
+std::vector<IniFile::KV>::iterator IniFile::getSectionKeyIterator(std::string sectionName, std::string key, short &flag) {
+    flag = 1; // can't find key
+    short sectionFlag;
+    auto section = getSectionIterator(sectionName, sectionFlag);
+    if (sectionFlag == 1) {
+        flag = 2; // can't find section
+        return globalConfig.end();
     }
-    return "can't find section";
+    auto sectionKV = section->config.begin();
+    for (; sectionKV != section->config.end(); ++sectionKV) 
+        if (sectionKV->key == key) {
+            flag = 0;
+            break;
+        }
+    return sectionKV;
+}
+
+std::vector<IniFile::Section>::iterator IniFile::getSectionIterator(std::string sectionName, short &flag) {
+    flag = 1; // can't find
+    auto section = mainConfig.begin();
+    for (; section != mainConfig.end(); ++section) 
+        if (section->sectionName == sectionName) {
+            flag = 0;
+            break;
+        }
+    return section;
+}
+
+std::string IniFile::searchGlobalValue(std::string key) {
+    short flag;
+    auto it = getGlobalKeyIterator(key, flag);
+    if (flag == 1) 
+        return "can't find";
+    else
+        return it->value;
+}
+
+std::string IniFile::searchSectionValue(std::string sectionName, std::string key) {
+    short flag;
+    auto it = getSectionKeyIterator(sectionName, key, flag);
+    if (flag == 0) {
+        return it->value;
+    } else if (flag == 1) {
+        return "can't find key";
+    } else {
+        return "can't find value";
+    }
+}
+
+void IniFile::setGlobalValue(std::string key, std::string value) {
+    short flag;
+    auto it = getGlobalKeyIterator(key, flag);
+    if (flag == 0) {
+        it->value = value;
+    }
+}
+
+void IniFile::setSectionValue(std::string sectionName, std::string key, std::string value) {
+    short flag;
+    auto it = getSectionKeyIterator(sectionName, key, flag);
+    if (flag == 0) {
+        it->value = value;
+    }
+}
+
+void IniFile::addGlobalValue(std::string key, std::string value) {
+    short flag;
+    getGlobalKeyIterator(key, flag);
+    if (flag == 1) {
+        globalConfig.push_back(KV(key, value));
+    }
+}
+
+void IniFile::addSectionValue(std::string sectionName, std::string key, std::string value) {
+    short flag;
+    getSectionKeyIterator(sectionName, key, flag);
+    if (flag == 1) {
+        auto it = getSectionIterator(sectionName, flag);
+        it->config.push_back(KV(key, value));
+    }
+}
+
+void IniFile::addSection(std::string sectionName) {
+    short flag;
+    getSectionIterator(sectionName, flag);
+    if (flag == 1) {
+        mainConfig.push_back(Section(sectionName));
+    }
+}
+
+void IniFile::deleteGlobalKey(std::string key) {
+    short flag;
+    auto it = getGlobalKeyIterator(key, flag);
+    if (flag == 0) {
+        globalConfig.erase(it);
+    }
+}
+
+void IniFile::deleteSectionKey(std::string sectionName, std::string key) {
+    short flag;
+    auto sectionIt = getSectionIterator(sectionName, flag);
+    auto it = getSectionKeyIterator(sectionName, key, flag);
+    if (flag == 0) {
+        sectionIt->config.erase(it);
+    }
+}
+
+void IniFile::deleteSection(std::string sectionName) {
+    short flag;
+    auto it = getSectionIterator(sectionName, flag);
+    if (flag == 0) {
+        mainConfig.erase(it);
+    }
 }
