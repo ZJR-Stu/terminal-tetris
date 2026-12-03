@@ -1,1 +1,0 @@
-g++ include/ini.c include/cpp/INIReader.cpp src/Config/KeyboardConfig.cpp src/main.cpp src/Utils/FileUtils.cpp src/Utils/ConsoleUtils.cpp src/Core/Board.cpp src/Core/Piece.cpp src/Game/GameLoop.cpp src/Game/Game.cpp src/Game/GameMenu.cpp -static -o "Tetris v1.0.exe"

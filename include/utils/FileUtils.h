@@ -7,6 +7,7 @@ struct block_set{
 
 std::string get_filepath(std::string index);
 void write_in_logs(std::string information, std::string file_path);
+void write_in_debug_logs(std::string information);
 void clear_logs(std::string file_path);
 std::string get_system_time();
 

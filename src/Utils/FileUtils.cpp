@@ -37,6 +37,14 @@ void write_in_logs(std::string information, std::string file_path){
     return;
 }
 
+void write_in_debug_logs(std::string information){
+    std::ofstream file(get_filepath("DebugLogs"), std::ios::app);
+    if (file.is_open()) {
+        file << get_system_time() << information << std::endl;
+    }
+    return;
+}
+
 void write_pos_in_logs(int x, int y, std::string file_path){
     std::ofstream file(file_path, std::ios::app);
     if (file.is_open()) {
