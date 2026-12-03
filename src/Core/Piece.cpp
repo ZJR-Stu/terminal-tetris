@@ -1,4 +1,5 @@
-#include "Piece.h"
+#include "core/Piece.h"
+#include "utils/ConsoleUtils.h"
 
 void piece::init_block(int block_type){
     if(block_type == 0){ //长条形

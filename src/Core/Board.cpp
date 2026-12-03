@@ -1,4 +1,8 @@
-#include "Board.h"
+#include "core/Board.h"
+#include <fstream>
+#include "utils/FileUtils.h"
+#include "utils/ConsoleUtils.h"
+#include "config/KeyboardConfig.h"
 
 //初始化board
 void board::init_board(){

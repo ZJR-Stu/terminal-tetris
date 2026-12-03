@@ -1,12 +1,5 @@
 #pragma once
 #include <string>
-#include <iostream>
-#include <cstdio>
-#include <ctime>
-#include <fstream>
-#include <cstdlib>
-#include <ctime>
-#include <windows.h>
 
 struct block_set{
     int block_pos[4][2];

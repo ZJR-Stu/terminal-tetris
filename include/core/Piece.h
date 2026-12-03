@@ -1,7 +1,5 @@
 #pragma once
-#include "../Utils/FileUtils.h"
-#include "../Utils/ConsoleUtils.h"
-#include "../Config/KeyboardConfig.h"
+#include "utils/FileUtils.h"
 
 const int TYPE_OF_PIECE = 7;
 

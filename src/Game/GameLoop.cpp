@@ -1,4 +1,15 @@
-#include "GameLoop.h"
+#include "game/GameLoop.h"
+
+#include <cmath>
+#include <windows.h>
+#include <fstream>
+#include <conio.h>
+
+#include "core/Piece.h"
+#include "core/Board.h"
+#include "utils/ConsoleUtils.h"
+#include "utils/FileUtils.h"
+#include "config/KeyboardConfig.h"
 
 //game类初始化
 void game::init(){

@@ -1,12 +1,5 @@
 #pragma once
-#include <conio.h>
-#include <string>
-#include <cmath>
-#include "../Core/Piece.h"
-#include "../Core/Board.h"
-#include "../Utils/ConsoleUtils.h"
-#include "../Utils/FileUtils.h"
-#include "../Config/KeyboardConfig.h"
+#include <ctime>
 
 const int down_delay[5] = {1000, 700, 400, 200, 100};
 const int down_delay_score[4] = {1000, 5000, 40000, 100000};

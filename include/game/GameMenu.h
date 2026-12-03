@@ -1,6 +1,7 @@
 #pragma once
 
-#include "GameLoop.h"
+#include <string>
+#include "utils/ConsoleUtils.h"
 
 const int default_button_width = 26;
 

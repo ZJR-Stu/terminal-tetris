@@ -1,12 +1,7 @@
 #pragma once
 
-#include "GameLoop.h"
-#include "GameMenu.h"
-#include "../Utils/ConsoleUtils.h"
-#include "../Utils/FileUtils.h"
+#include <string>
 
-#include <windows.h>
-#include <Shellapi.h>
 #pragma comment(lib, "shell32.lib")
 
 void game_start();

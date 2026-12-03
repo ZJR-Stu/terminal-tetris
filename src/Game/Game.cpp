@@ -1,4 +1,12 @@
-#include "Game.h"
+#include "game/Game.h"
+
+#include "game/GameLoop.h"
+#include "game/GameMenu.h"
+#include "utils/FileUtils.h"
+#include "utils/ConsoleUtils.h"
+
+#include <windows.h>
+#include <Shellapi.h>
 
 //游戏主函数
 void game_start(){

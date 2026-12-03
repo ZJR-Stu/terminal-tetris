@@ -1,8 +1,5 @@
 #pragma once
 #include <string>
-#include <fstream>
-#include "../../include/cpp/INIReader.h"
-#include "../Utils/FileUtils.h"
 
 struct KeyboardConfig{
     std::string rotate, left, right, down, fastdown, pause, section;

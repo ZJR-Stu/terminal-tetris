@@ -1,10 +1,6 @@
 #pragma once
-#include <windows.h>
 #include <string>
-#include <fstream>
-#include "../Utils/FileUtils.h"
-#include "../Utils/ConsoleUtils.h"
-#include "../Config/KeyboardConfig.h"
+#include "utils/ConsoleUtils.h"
 
 const int BOARD_X = 10;
 const int BOARD_Y = 20;

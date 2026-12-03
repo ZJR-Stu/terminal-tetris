@@ -1,8 +1,5 @@
 #pragma once
-#include <windows.h>
-#include <iostream>
-#include <conio.h>
-#include "FileUtils.h"
+#include <string>
 
 struct canvas_size{
     int xlen, ylen;

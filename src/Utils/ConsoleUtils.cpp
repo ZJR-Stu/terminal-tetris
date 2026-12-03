@@ -1,6 +1,9 @@
-#include "ConsoleUtils.h"
+#include "utils/ConsoleUtils.h"
+#include <windows.h>
+#include <iostream>
+#include <conio.h>
 
-//是否展示光标
+// 是否展示光标
 void show_cursor(bool show){
     CONSOLE_CURSOR_INFO cursor_info;
     GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursor_info);
@@ -8,28 +11,28 @@ void show_cursor(bool show){
     SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursor_info);
 }
 
-//将光标移动至(x,y)处
+// 将光标移动至 (x, y) 处
 void cursor_move(int x,int y){
     COORD tmp;
     tmp.X = x, tmp.Y = y;
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), tmp);
 }
 
-//在(x,y)处以color颜色写入字符串info
+// 在 (x, y) 处以 color 颜色写入字符串 info
 void paint_info(int x, int y, std::string info, int color){
     cursor_move(x, y);
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
     std::cout << info;
 }
 
-//在(x,y)处以color颜色写入数字info
+// 在 (x, y) 处以 color 颜色写入数字 info
 void paint_info(int x, int y, int info, int color){
     cursor_move(x, y);
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
     std::cout << info;
 }
 
-//在(x,y)处以color颜色以delay_time的延迟写入字符串info
+//在 (x, y) 处以 color 颜色以 delay_time 的延迟写入字符串 info
 void paint_info(int x, int y, std::string info, int color, int delay_time){
     cursor_move(x, y);
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
@@ -40,7 +43,7 @@ void paint_info(int x, int y, std::string info, int color, int delay_time){
     }
 }
 
-//得到当前窗口大小
+// 得到当前窗口大小
 canvas_size get_console_size(){
     canvas_size console_size;
 
@@ -68,7 +71,7 @@ void forbid_mouse_input(){
     SetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), mode & ~ENABLE_MOUSE_INPUT);
 }
 
-//等待直到用户点下鼠标左键，返回坐标值
+// 等待直到用户点下鼠标左键，返回坐标值
 position get_mouse_position(){
     INPUT_RECORD ir_event;
     DWORD event_num;
