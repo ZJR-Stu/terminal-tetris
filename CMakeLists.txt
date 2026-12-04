@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.15)
-project(terminal-tetris LANGUAGES CXX)
+project(tetris LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(DEBUG "调试模式" OFF)
 
-add_executable(terminal-tetris 
+add_executable(tetris 
     src/utils/ConsoleUtils.cpp 
     src/utils/FileUtils.cpp 
     src/utils/ini-tools/ini-tools.cpp
@@ -19,20 +19,26 @@ add_executable(terminal-tetris
     src/game/GameLoop.cpp 
     src/game/GameMenu.cpp 
 )
-target_include_directories(terminal-tetris PRIVATE include)
+target_include_directories(tetris PRIVATE include)
 
-if(ENABLE_DEBUG)
-    target_sources(terminal-tetris PRIVATE
+set_target_properties(tetris PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY         "${CMAKE_SOURCE_DIR}/tetris"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG   "${CMAKE_BINARY_DIR}/debug"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/tetris"
+)
+
+if(DEBUG)
+    target_sources(tetris PRIVATE
         src/debug.cpp
     )
 else()
-    target_sources(terminal-tetris PRIVATE
+    target_sources(tetris PRIVATE
         src/main.cpp
     )
 endif()
 
 if(MSVC)
-    target_compile_options(terminal-tetris PRIVATE /W4 /utf-8)
+    target_compile_options(tetris PRIVATE /W4 /utf-8)
 else()
-    target_compile_options(terminal-tetris PRIVATE -Wall -Wextra)
+    target_compile_options(tetris PRIVATE -Wall -Wextra)
 endif()
