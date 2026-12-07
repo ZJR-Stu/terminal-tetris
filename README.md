@@ -5,7 +5,7 @@
 
 **请注意：** 本项目仅仅是大学生初次自学面向对象编程的小项目，代码不具备应用价值。
 
-![游戏截图](docs/images/ScreenShot.png)
+![游戏游玩画面截图](docs/images/ScreenShot.png)
 
 ## 目录
 ```txt
