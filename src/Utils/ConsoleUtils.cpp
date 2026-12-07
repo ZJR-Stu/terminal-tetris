@@ -88,17 +88,17 @@ position get_mouse_position(){
             }
         }
     }
-
-    return tmp_pos;
 }
 
-void clear(){
+void clear(int delayTime){
+    show_cursor(false);
     std::string line;
     for (int i = 0; i < get_console_size().xlen; i++)
         line += " ";
     for (int y = 0; y <= get_console_size().ylen - y - 1; y++) {
         paint_info(0, y, line, BLACK);
         paint_info(0, get_console_size().ylen - y - 1, line, BLACK);
+        Sleep(delayTime);
     }
     return;
 }

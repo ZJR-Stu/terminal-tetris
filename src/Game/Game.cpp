@@ -17,7 +17,7 @@ void game_start(){
 
     //输出游戏开场介绍
     output_start_info(new_game.console_size.xlen / 2);
-    clear();
+    clear(20);
 
     //监测console大小以使得用户调整
     bool flag = true;
@@ -51,7 +51,7 @@ void game_start(){
         }
 
         if (start_game.button_pressed(pos)) {
-            clear();
+            clear(20);
 
             new_game.game_loop();
             new_game.init();
@@ -114,7 +114,7 @@ bool adjust_terminal_size(canvas_size console, canvas_size game_board){
         Sleep(100);
         output_info(console.xlen / 2, 6, "Press any key to continue when you're ready.", 50);
         wait_until_kbhit();
-        clear();
+        clear(20);
         return true;
     }
     return false;
@@ -169,6 +169,6 @@ void output_info(int mid_pos, int row, std::string info, int output_delay_time, 
 // 菜单初始化，从 (x, y) 开始打印菜单，中心为 mid
 void menu_init(int x, int y, int mid){
     Button::mid_x = mid;    // 初始化中心区域
-    draw_menu(x, y);        // 绘制菜单面板主体
+    draw_menu(x, y, 25);        // 绘制菜单面板主体
     output_info(mid, 25, "Note: Gray buttons are currently unavailable.", 0);
 }

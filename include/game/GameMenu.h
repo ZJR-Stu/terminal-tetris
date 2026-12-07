@@ -19,4 +19,4 @@ public:
     bool button_pressed(position pos);
 };
 
-void draw_menu(int x, int y);
+void draw_menu(int x, int y, int delayTime = 0);

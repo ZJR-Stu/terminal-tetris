@@ -1,6 +1,8 @@
 #include "game/GameMenu.h"
 
 #include <fstream>
+#include <vector>
+#include <windows.h>
 
 #include "utils/FileUtils.h"
 
@@ -42,24 +44,27 @@ bool Button::button_pressed(position pos){
     return false;
 }
 
-//从(x,y)处开始绘制游戏面板
-void draw_menu(int x, int y) {
-    clear();
+// 从(x,y)处开始绘制游戏面板
+void draw_menu(int x, int y, int delayTime) {
+    clear(20);
 
     show_cursor(false); 
     
     std::ifstream file(get_filepath("MenuInfo"));
 
+    std::vector<std::string> menu;
     std::string line;
-    int row = y;
+    int row;
 
     while (std::getline(file, line)) {
-        if (line.empty()) continue;
-
-        paint_info(x, row, line, WHITE);
-        row++;
-        
+        menu.push_back(line);
         if (row > 50) break;
+    }
+    for (row = 0; row <= (int)(menu.size() - 1) - row; row++) {
+        paint_info(x, y + row, menu.at(row), WHITE);
+        if (row != (int)(menu.size() - 1) - row) 
+            paint_info(x, y + (int)(menu.size() - 1) - row, menu.at((int)(menu.size() - 1) - row), WHITE);
+        Sleep(delayTime);
     }
 
     file.close();

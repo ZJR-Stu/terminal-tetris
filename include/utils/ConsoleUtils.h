@@ -37,7 +37,7 @@ canvas_size get_console_size();
 void wait_until_kbhit();
 void clear_buffer();
 bool keyboardHit();
-void clear();
+void clear(int delayTime = 0);
 
 void enable_mouse_input();
 void forbid_mouse_input();
