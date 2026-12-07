@@ -5,7 +5,7 @@
 
 const int default_button_width = 26;
 
-class button
+class Button
 {
 private:
     std::string name;
@@ -14,7 +14,7 @@ private:
 public:
     static int mid_x;
 
-    button(int row, std::string name, int bt_color);
+    Button(int row, std::string name, int bt_color);
     void draw_on_menu();
     bool button_pressed(position pos);
 };

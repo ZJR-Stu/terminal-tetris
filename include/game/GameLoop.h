@@ -17,7 +17,7 @@ enum Operation{
     PAUSE = 5,
 };
 
-class game
+class Game
 {
 public:
     canvas_size game_board_size;
@@ -58,7 +58,7 @@ public:
 
     void game_end(int x, int y);
 
-    game();
+    Game();
 
     void game_loop();
 };

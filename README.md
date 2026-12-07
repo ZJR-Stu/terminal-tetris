@@ -38,7 +38,10 @@ tetris/tetris.exe               # Release
 build/debug/tetris.exe          # Debug
 ```
 
-> Debug 构建：`cmake --build build --config Debug`
+为了防止 exe 文件被其他 Terminal 打开，或者相对路径解析错误，这里建议用 `run.bat` 启动 exe，同目录下终端运行即可。
+```bash
+run
+```
 
 ## 特性
 - 纯终端渲染

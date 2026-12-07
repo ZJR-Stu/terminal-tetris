@@ -93,10 +93,12 @@ position get_mouse_position(){
 }
 
 void clear(){
-    for (int i = 0; i < get_console_size().xlen; i++){
-        for (int j = 0; j < get_console_size().ylen; j++){
-            paint_info(i, j, " ", BLACK);
-        }
+    std::string line;
+    for (int i = 0; i < get_console_size().xlen; i++)
+        line += " ";
+    for (int y = 0; y <= get_console_size().ylen - y - 1; y++) {
+        paint_info(0, y, line, BLACK);
+        paint_info(0, get_console_size().ylen - y - 1, line, BLACK);
     }
     return;
 }
@@ -104,4 +106,19 @@ void clear(){
 //等待直到用户给予键盘反馈
 void wait_until_kbhit(){
     _getch();
+}
+
+// 清空键盘缓冲区
+void clear_buffer() {
+    while (_kbhit())
+        _getch();
+}
+
+// 检查缓冲区内是否有未读取字符
+bool keyboardHit() {
+    if (_kbhit()) {
+        clear_buffer();
+        return true;
+    }
+    return false;
 }

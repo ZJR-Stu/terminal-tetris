@@ -15,3 +15,5 @@ void menu_init(int x, int y, int mid);
 
 void output_info(int mid_pos, int row, std::string info, int output_delay_time);
 void output_info(int mid_pos, int row, std::string info, int output_delay_time, int color);
+void output_info(int mid_pos, int row, std::string info, int output_delay_time, bool& skip);
+void output_info(int mid_pos, int row, std::string info, int output_delay_time, int color, bool& skip);

@@ -4,16 +4,16 @@
 
 #include "utils/FileUtils.h"
 
-int button::mid_x;
+int Button::mid_x;
 
-button::button(int pos_row, std::string button_name, int bt_color){
+Button::Button(int pos_row, std::string button_name, int bt_color){
     name = button_name;
     row = pos_row;
     color = bt_color;
     width = default_button_width;
 }
 
-void button::draw_on_menu(){
+void Button::draw_on_menu(){
     //打印边框
     for (int x = -width / 2 + 1; x <= width / 2 - 1; x++){
         paint_info(mid_x + x, row - 1, "─", color);
@@ -33,7 +33,7 @@ void button::draw_on_menu(){
 }
 
 //判断按钮是否被按下
-bool button::button_pressed(position pos){
+bool Button::button_pressed(position pos){
     if (pos.x >= mid_x - width / 2 && pos.x <= mid_x + width / 2){
         if (pos.y >= row - 1 && pos.y <= row + 1){
             return true;

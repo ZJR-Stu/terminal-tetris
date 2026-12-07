@@ -11,8 +11,8 @@
 #include "utils/FileUtils.h"
 #include "config/KeyboardConfig.h"
 
-//game类初始化
-void game::init(){
+// Game类初始化
+void Game::init(){
     game_board_size = get_board_size();
     console_size = get_console_size();
     game_position = get_game_position();
@@ -24,13 +24,13 @@ void game::init(){
     m_score = 0;
 }
 
-//game类生成函数
-game::game(){
+//Game类生成函数
+Game::Game(){
     init();
 }
 
 //游戏主循环函数
-void game::game_loop(){
+void Game::game_loop(){
     game_board.draw_board(start_x, start_y);
 
     int next_block_type = rand_mod(TYPE_OF_PIECE);
@@ -86,7 +86,7 @@ void game::game_loop(){
 }
 
 //处理暂停
-void game::pause_handle(){
+void Game::pause_handle(){
     pause_symbol();
     while (true){
         if (_kbhit()) {
@@ -104,7 +104,7 @@ void game::pause_handle(){
 }
 
 //用color绘制一整个传入的block_set
-void game::draw_piece_block_set(block_set piece_block_set, int color){
+void Game::draw_piece_block_set(block_set piece_block_set, int color){
     for (int i = 0; i < 4; i++){
         game_board.draw_block(cal_game_board_pos_x(piece_block_set.block_pos[i][0]), cal_game_board_pos_y(piece_block_set.block_pos[i][1]), color);
     }
@@ -112,13 +112,13 @@ void game::draw_piece_block_set(block_set piece_block_set, int color){
 }
 
 //清除一整个block_set
-void game::clear_piece_block_set(block_set piece_block_set){
+void Game::clear_piece_block_set(block_set piece_block_set){
     draw_piece_block_set(piece_block_set, BLACK);
     return;
 }
 
 //根据分数取当前的下降延迟
-int game::get_down_delay_time(int score){
+int Game::get_down_delay_time(int score){
     if(score <= down_delay_score[0]) {
         return down_delay[0];
     }
@@ -135,7 +135,7 @@ int game::get_down_delay_time(int score){
 }
 
 //更新游戏状态+控制物块下落
-void game::update_game(bool &block_botton, bool &changed_flag){
+void Game::update_game(bool &block_botton, bool &changed_flag){
     timer = clock();
 
     if (timer - last_update_time >= get_down_delay_time(m_score)){
@@ -153,7 +153,7 @@ void game::update_game(bool &block_botton, bool &changed_flag){
 }
 
 //处理键盘输入
-void game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pause, bool &block_botton){
+void Game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pause, bool &block_botton){
     if(_kbhit()){
         char op = _getch();
         input_handle(op, gm_piece, gm_board, flag, pause, block_botton);
@@ -161,12 +161,12 @@ void game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pa
     return;
 }
 
-bool game::move_available(piece& gm_piece, board& gm_board){
+bool Game::move_available(piece& gm_piece, board& gm_board){
     return gm_board.operation_available(gm_piece.report_block_pos());
 }
 
 //接受来自keyboard_input()传入的键盘输入信息，对信息做出判断
-void game::input_handle(char op, piece &gm_piece, board &gm_board, bool &flag, bool &pause, bool &block_botton){
+void Game::input_handle(char op, piece &gm_piece, board &gm_board, bool &flag, bool &pause, bool &block_botton){
     /*
     //判断用哪个键盘配置文件
     std::string section_name;
@@ -237,7 +237,7 @@ void game::input_handle(char op, piece &gm_piece, board &gm_board, bool &flag, b
 }
 
 //生成新方块，若可以生成则返回true，无法生成（游戏结束）则返回false
-bool game::generate_new_piece(int &next_block_type){
+bool Game::generate_new_piece(int &next_block_type){
     //重置计时器
     last_update_time = clock();
 
@@ -265,17 +265,17 @@ bool game::generate_new_piece(int &next_block_type){
 }
 
 //计算在board中x坐标等价为console中的x坐标
-int game::cal_game_board_pos_x(int x){
+int Game::cal_game_board_pos_x(int x){
     return start_x + game_position.xlen + x * 2;
 }
 
 //计算在board中y坐标等价为console中的y坐标
-int game::cal_game_board_pos_y(int y){
+int Game::cal_game_board_pos_y(int y){
     return start_y + game_position.ylen + y;
 }
 
 //将piece同步至board
-void game::update_board_from_piece(board &gm_board){
+void Game::update_board_from_piece(board &gm_board){
     block_set tmp_block_set = game_piece.report_block_pos();
     for (int i = 0; i < 4; i++){
         gm_board.update_info(tmp_block_set.block_pos[i][0], tmp_block_set.block_pos[i][1], game_piece.color);
@@ -285,7 +285,7 @@ void game::update_board_from_piece(board &gm_board){
 }
 
 //对board进行判断与消除
-void game::eliminate_board_block(){
+void Game::eliminate_board_block(){
     int cnt = 0;
     for (int row = 0; row < 20; row++){
         if (game_board.whole_row_have_block(row)){
@@ -304,7 +304,7 @@ void game::eliminate_board_block(){
 }
 
 //重新绘制board
-void game::redraw_the_board(){
+void Game::redraw_the_board(){
     for (int j = 19; j >= 0; j--){
         for (int i = 0; i < 10; i++){
             game_board.clear_block(cal_game_board_pos_x(i), cal_game_board_pos_y(j));
@@ -319,7 +319,7 @@ void game::redraw_the_board(){
 }
 
 //更新score显示
-void game::update_score(){
+void Game::update_score(){
     if (m_score == 0)
         return;
     int digit = log10(m_score) + 1;
@@ -328,7 +328,7 @@ void game::update_score(){
 }
 
 //更新NEXT_BLOCK显示
-void game::update_next_block(int block_type){
+void Game::update_next_block(int block_type){
 
     paint_info(start_x + 36, start_y + 7, "        ", BLACK);
     paint_info(start_x + 36, start_y + 8, "        ", BLACK);
@@ -388,21 +388,21 @@ void game::update_next_block(int block_type){
 }
 
 //输出暂停标识
-void game::pause_symbol(){
+void Game::pause_symbol(){
     paint_info(start_x + 34, start_y + 22, "PAUSED", WHITE);
     paint_info(start_x + 34, start_y + 23, "P: Continue", WHITE);
     paint_info(start_x + 34, start_y + 24, "ESC: Exit", WHITE);
 }
 
 //删除暂停标识
-void game::pause_symbol_clear(){
+void Game::pause_symbol_clear(){
     paint_info(start_x + 34, start_y + 22, "      ", BLACK);
     paint_info(start_x + 34, start_y + 23, "           ", BLACK);
     paint_info(start_x + 34, start_y + 24, "         ", BLACK);
 }
 
 //显示结束标识
-void game::game_end(int x, int y){
+void Game::game_end(int x, int y){
 
     show_cursor(false); 
     

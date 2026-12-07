@@ -35,6 +35,8 @@ void paint_info(int x, int y, int info, int color);
 void paint_info(int x, int y, std::string info, int color, int delay_time);
 canvas_size get_console_size();
 void wait_until_kbhit();
+void clear_buffer();
+bool keyboardHit();
 void clear();
 
 void enable_mouse_input();
