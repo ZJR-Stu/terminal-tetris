@@ -8,6 +8,9 @@
 #include <windows.h>
 #include <Shellapi.h>
 
+const int skipInfoDeley = 0;
+const int skipSleepDelay = 5;
+
 //游戏主函数
 void game_start(){
     Game new_game;
@@ -81,9 +84,9 @@ void output_start_info(int mid_pos) {
     int infoIndex = -1, sleepIndex = -1;
     bool skip = false;
     auto getInfoDelay = [infoDelay, &skip, &infoIndex]()
-                        { infoIndex++; return skip ? 1 : infoDelay[infoIndex]; };
+                        { infoIndex++; return skip ? skipInfoDeley : infoDelay[infoIndex]; };
     auto getSleepDelay = [sleepDelay, &skip, &sleepIndex]()
-                         { sleepIndex++; return skip ? 1 : sleepDelay[sleepIndex]; };
+                         { sleepIndex++; return skip ? skipSleepDelay : sleepDelay[sleepIndex]; };
 
     output_info(mid_pos, 1, "=========================================", getInfoDelay(), LIGHT_GRAY, skip);
     Sleep(getSleepDelay());
@@ -126,9 +129,9 @@ void note_not_to_adjust_console(int mid_pos){
     int infoIndex = -1, sleepIndex = -1;
     bool skip = false;
     auto getInfoDelay = [infoDelay, &skip, &infoIndex]()
-                        { infoIndex++; return skip ? 1 : infoDelay[infoIndex]; };
+                        { infoIndex++; return skip ? skipInfoDeley : infoDelay[infoIndex]; };
     auto getSleepDelay = [sleepDelay, &skip, &sleepIndex]()
-                         { sleepIndex++; return skip ? 1 : sleepDelay[sleepIndex]; };
+                         { sleepIndex++; return skip ? skipSleepDelay : sleepDelay[sleepIndex]; };
 
     output_info(mid_pos, 5, "TINY TETRIS v1.1 does not yet support terminal resizing", getInfoDelay(), skip);
     Sleep(getSleepDelay());
@@ -148,20 +151,20 @@ void note_not_to_adjust_console(int mid_pos){
 
 // 以 color 颜色（默认为白色）输出居中信息，如果接收到键盘被按下，则将 skip 标志位置为 true
 void output_info(int mid_pos, int row, std::string info, int output_delay_time){
-    int len = info.length();
+    int len = (int)info.length();
     paint_info(mid_pos - len / 2, row, info, WHITE, output_delay_time);
 }
 void output_info(int mid_pos, int row, std::string info, int output_delay_time, bool& skip){
-    int len = info.length();
+    int len = (int)info.length();
     paint_info(mid_pos - len / 2, row, info, WHITE, output_delay_time);
     skip = keyboardHit() | skip;
 }
 void output_info(int mid_pos, int row, std::string info, int output_delay_time, int color){
-    int len = info.length();
+    int len = (int)info.length();
     paint_info(mid_pos - len / 2, row, info, color, output_delay_time);
 }
 void output_info(int mid_pos, int row, std::string info, int output_delay_time, int color, bool& skip){
-    int len = info.length();
+    int len = (int)info.length();
     paint_info(mid_pos - len / 2, row, info, color, output_delay_time);
     skip = keyboardHit() | skip;
 }

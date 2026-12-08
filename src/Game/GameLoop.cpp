@@ -77,7 +77,7 @@ void Game::game_loop(){
     }
 
     game_end(start_x + 4, start_y + 10);
-    int digit = log10(m_score) + 1;
+    int digit = (m_score != 0) ? (int)log10(m_score) + 1 : 1;
     paint_info(start_x + 4 + 27 - digit, start_y + 10 + 4, m_score, WHITE);
 
     wait_until_kbhit();
@@ -88,10 +88,12 @@ void Game::game_loop(){
 //处理暂停
 void Game::pause_handle(){
     pause_symbol();
+
+    clear_buffer();
     while (true){
         if (_kbhit()) {
-            char op = _getch();
-            if (op == 'P') break;
+            int op = _getch();
+            if (op == 'P' || op == 'p') break;
             if (op == 27){
                 running = 0;
                 break;
@@ -155,7 +157,7 @@ void Game::update_game(bool &block_botton, bool &changed_flag){
 //处理键盘输入
 void Game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pause, bool &block_botton){
     if(_kbhit()){
-        char op = _getch();
+        char op = (char)_getch();
         input_handle(op, gm_piece, gm_board, flag, pause, block_botton);
     }
     return;
@@ -322,7 +324,7 @@ void Game::redraw_the_board(){
 void Game::update_score(){
     if (m_score == 0)
         return;
-    int digit = log10(m_score) + 1;
+    int digit = (m_score != 0) ? (int)log10(m_score) + 1 : 1;
     paint_info(start_x + score_pos[0] - digit, start_y + score_pos[1], m_score, WHITE);
     return;
 }
