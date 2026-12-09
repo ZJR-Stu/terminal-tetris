@@ -8,7 +8,7 @@
 #include <ctime>
 #include <windows.h>
 
-std::string get_filepath(std::string index){
+std::string getFilepath(std::string index){
     if(index == "UsersData")
         return "data/users/UsersData.ini";
     if(index == "KeyboardConfig")
@@ -24,47 +24,47 @@ std::string get_filepath(std::string index){
     if(index == "End")
         return "data/config/EndInfo.txt";
 
-    write_in_logs("Error: Find Nothing when running get_filepath(" + index + ") function.", "logs/debug.txt");
+    writeInLogs("Error: Find Nothing when running getFilepath(" + index + ") function.", "logs/debug.txt");
 
     return "FindNothing";
 }
 
-void write_in_logs(std::string information, std::string file_path){
+void writeInLogs(std::string information, std::string file_path){
     std::ofstream file(file_path, std::ios::app);
     if (file.is_open()) {
-        file << get_system_time() << information << std::endl;
+        file << getSystemTime() << information << std::endl;
     }
     return;
 }
 
-void write_in_debug_logs(std::string information){
-    std::ofstream file(get_filepath("DebugLogs"), std::ios::app);
+void writeInDebugLogs(std::string information){
+    std::ofstream file(getFilepath("DebugLogs"), std::ios::app);
     if (file.is_open()) {
-        file << get_system_time() << information << std::endl;
+        file << getSystemTime() << information << std::endl;
     }
     return;
 }
 
-void write_pos_in_logs(int x, int y, std::string file_path){
+void writePosInLogs(int x, int y, std::string file_path){
     std::ofstream file(file_path, std::ios::app);
     if (file.is_open()) {
-        file << get_system_time() << "(" << x << ", " << y << ")" << std::endl;
+        file << getSystemTime() << "(" << x << ", " << y << ")" << std::endl;
     }
     return;
 }
 
-void write_block_in_logs(block_set tmp_block_set, std::string file_path) {
-    write_in_logs("The four block position:", get_filepath("DebugLogs"));
+void writeBlockInLogs(blockSet tmp_blockSet, std::string file_path) {
+    writeInLogs("The four block position:", getFilepath("DebugLogs"));
     for (int i = 0; i < 4; i++){
-        write_pos_in_logs(tmp_block_set.block_pos[i][0], tmp_block_set.block_pos[i][1], get_filepath("DebugLogs"));
+        writePosInLogs(tmp_blockSet.block_pos[i][0], tmp_blockSet.block_pos[i][1], getFilepath("DebugLogs"));
     }
 }
 
-void clear_logs(std::string file_path) {
+void clearLogs(std::string file_path) {
     std::ofstream file(file_path, std::ios::out);
 }
 
-std::string get_system_time(){
+std::string getSystemTime(){
     auto t = std::time(nullptr);
     auto localTime = std::localtime(&t);
 
@@ -74,7 +74,7 @@ std::string get_system_time(){
     return std::string(system_time);
 }
 
-int rand_mod(int mod){
+int randMod(int mod){
     srand(time(0));
     return rand() % mod;
 }

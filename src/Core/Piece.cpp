@@ -131,7 +131,7 @@ void Piece::create_new_piece(int block_type, int posx, int posy){
     init_block(block_type);
     pos[0] = posx;
     pos[1] = posy;
-    rotate_type_num = rand_mod(rotate_type);
+    rotate_type_num = randMod(rotate_type);
     move = true;
 }
 
@@ -155,8 +155,8 @@ void Piece::go_up(){
     pos[1]--;
 }
 
-block_set Piece::report_block_pos(){
-    block_set tmp;
+blockSet Piece::report_block_pos(){
+    blockSet tmp;
     tmp.block_pos[0][0] = pos[0], tmp.block_pos[0][1] = pos[1];
     for (int i = 0; i < 3; i++){
         tmp.block_pos[i + 1][0] = pos[0] + other_block[rotate_type_num][i][0];

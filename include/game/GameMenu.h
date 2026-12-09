@@ -16,7 +16,7 @@ public:
 
     Button(int row, std::string name, int bt_color);
     void draw_on_menu();
-    bool button_pressed(position pos);
+    bool button_pressed(Position pos);
 };
 
 void draw_menu(int x, int y, int delayTime = 0);

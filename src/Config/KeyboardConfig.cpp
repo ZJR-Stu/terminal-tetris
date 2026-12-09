@@ -4,17 +4,17 @@
 
 //"CannotFind" & "CannotRead" for error return value 
 std::string read_keyboardconfig_str(std::string targetSection, std::string targetKey){
-    IniFile KeyboardConfigINI(get_filepath("KeyboardConfig"));
+    IniFile KeyboardConfigINI(getFilepath("KeyboardConfig"));
     
     if(KeyboardConfigINI.ParseError()){
-        write_in_logs("Cannot read file " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
+        writeInLogs("Cannot read file " + getFilepath("KeyboardConfig"), getFilepath("DebugLogs"));
         return "CannotRead";
     }
 
     std::string tmpValue = KeyboardConfigINI.searchSectionValue(targetSection, targetKey);
 
     if(tmpValue == "can't find key" || tmpValue == "can't find section"){
-        write_in_logs("Cannot find target Value " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
+        writeInLogs("Cannot find target Value " + getFilepath("KeyboardConfig"), getFilepath("DebugLogs"));
         return "CannotFind";
     }
 
@@ -22,14 +22,14 @@ std::string read_keyboardconfig_str(std::string targetSection, std::string targe
 }
 
 void clear_keyboardconfig(){
-    clear_logs(get_filepath("KeyboardConfig"));
+    clearLogs(getFilepath("KeyboardConfig"));
 }
 
 void write_keyboardconfig(KeyboardConfig targetConfig){
-    IniFile KeyboardConfigINI(get_filepath("KeyboardConfig"));
+    IniFile KeyboardConfigINI(getFilepath("KeyboardConfig"));
 
     if(KeyboardConfigINI.ParseError()){
-        write_in_logs("Cannot write in file " + get_filepath("KeyboardConfig"), get_filepath("DebugLogs"));
+        writeInLogs("Cannot write in file " + getFilepath("KeyboardConfig"), getFilepath("DebugLogs"));
         return;
     }
 

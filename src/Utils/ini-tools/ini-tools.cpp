@@ -32,7 +32,7 @@ void IniFile::iniInitialize(std::string filePath) {
     this->m_filePath = filePath;
     std::ifstream in_file(filePath, std::ios::in);
     if (!in_file.is_open()) {
-        write_in_debug_logs("Can't open file at " + filePath + ", please check if it's correct!");
+        writeInDebugLogs("Can't open file at " + filePath + ", please check if it's correct!");
         parseError = true;
         return;
     }

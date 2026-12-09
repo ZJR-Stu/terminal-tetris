@@ -4,10 +4,10 @@
 
 
 int main(){
-    clear_logs(get_filepath("DebugLogs"));
+    clearLogs(getFilepath("DebugLogs"));
 
     SetConsoleOutputCP(CP_UTF8);
-    game_start();
+    gameStart();
 
     return 0;
 }

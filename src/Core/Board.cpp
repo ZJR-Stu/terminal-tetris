@@ -17,19 +17,19 @@ Board::Board(){
 }
 
 //判断当前操作是否合法
-bool Board::operation_available(block_set new_block_set){
+bool Board::operation_available(blockSet new_blockSet){
     for (int i = 0; i < 4; i++){
-        if (new_block_set.block_pos[i][0] < 0)
+        if (new_blockSet.block_pos[i][0] < 0)
             return false;
-        if (new_block_set.block_pos[i][1] >= 20)
+        if (new_blockSet.block_pos[i][1] >= 20)
             return false;
-        if (new_block_set.block_pos[i][1] < 0)
+        if (new_blockSet.block_pos[i][1] < 0)
             return false;
-        if (new_block_set.block_pos[i][0] >= 10)
+        if (new_blockSet.block_pos[i][0] >= 10)
             return false;
-        if (grid[new_block_set.block_pos[i][0]][new_block_set.block_pos[i][1]] != 0){
-            write_in_logs("Touch the block in this pos:", get_filepath("DebugLogs"));
-            write_pos_in_logs(new_block_set.block_pos[i][0], new_block_set.block_pos[i][1], get_filepath("DebugLogs"));
+        if (grid[new_blockSet.block_pos[i][0]][new_blockSet.block_pos[i][1]] != 0){
+            writeInLogs("Touch the block in this pos:", getFilepath("DebugLogs"));
+            writePosInLogs(new_blockSet.block_pos[i][0], new_blockSet.block_pos[i][1], getFilepath("DebugLogs"));
             return false;}
     }
     return true;
@@ -37,9 +37,9 @@ bool Board::operation_available(block_set new_block_set){
 
 //从(x,y)处开始绘制游戏面板
 void Board::draw_board(int x, int y) {
-    show_cursor(false); 
+    showCursor(false); 
     
-    std::ifstream file(get_filepath("BoardInfo"));
+    std::ifstream file(getFilepath("BoardInfo"));
 
     std::string line;
     int row = y;
@@ -49,7 +49,7 @@ void Board::draw_board(int x, int y) {
     while (std::getline(file, line)) {
         if (line.empty()) continue;
 
-        paint_info(x, row, line, WHITE);
+        paintInfo(x, row, line, WHITE);
         row++;
         
         if (row > 50) break;
@@ -59,10 +59,10 @@ void Board::draw_board(int x, int y) {
 }
 
 //从BoardInfo文件中读取Board大小
-canvas_size get_board_size(){
-    std::ifstream file(get_filepath("BoardInfo"));
+CanvasSize get_board_size(){
+    std::ifstream file(getFilepath("BoardInfo"));
 
-    canvas_size tmp_size;
+    CanvasSize tmp_size;
     file >> tmp_size.xlen >> tmp_size.ylen;
 
     file.close();
@@ -71,10 +71,10 @@ canvas_size get_board_size(){
 }
 
 //从BoardInfo文件中读取Game区域起始位置
-canvas_size get_game_position(){
-    std::ifstream file(get_filepath("BoardInfo"));
+CanvasSize get_gamePosition(){
+    std::ifstream file(getFilepath("BoardInfo"));
 
-    canvas_size tmp_size;
+    CanvasSize tmp_size;
     file >> tmp_size.xlen >> tmp_size.ylen;
     file >> tmp_size.xlen >> tmp_size.ylen;
 
@@ -85,7 +85,7 @@ canvas_size get_game_position(){
 
 //在终端(x,y)处以color颜色(背景颜色)绘制方块
 void Board::draw_block(int x, int y, int color){
-    paint_info(x, y, "  ", color*16);
+    paintInfo(x, y, "  ", color*16);
     return;
 }
 
@@ -126,7 +126,7 @@ int Board::report_block_color(int x, int y){
 void Board::report_grid_in_logs(std::string file_path){
     std::ofstream file(file_path, std::ios::app);
     if (file.is_open()) {
-        file << get_system_time() << std::endl;
+        file << getSystemTime() << std::endl;
         for (int i = 0; i < 20; i++){
             for (int j = 0; j < 10; j++){
                 file << grid[j][i] << " ";

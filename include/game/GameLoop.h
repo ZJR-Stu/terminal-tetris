@@ -18,13 +18,13 @@ enum Operation{
 };
 
 class Game {
-    canvas_size game_board_size;
-    canvas_size console_size;
-    canvas_size game_position;
-    Board game_board;
-    Piece game_piece;
+    CanvasSize gameBoardSize;
+    CanvasSize consoleSize;
+    CanvasSize gamePosition;
+    Board gameBoard;
+    Piece gamePiece;
     int start_x, start_y;
-    clock_t last_update_time;
+    clock_t lastUpdateTime;
     clock_t timer;
     int m_score;
     bool running;
@@ -32,9 +32,9 @@ class Game {
 public:
     void init();
 
-    canvas_size getGameBoardSize() const { return game_board_size; }
-    canvas_size getConsoleSize() const { return console_size; }
-    canvas_size getGamePosition() const { return game_position; }
+    CanvasSize getGameBoardSize() const { return gameBoardSize; }
+    CanvasSize getConsoleSize() const { return consoleSize; }
+    CanvasSize getGamePosition() const { return gamePosition; }
     int getStartX() const { return start_x; }
     int getStartY() const { return start_y; }
 
@@ -45,16 +45,16 @@ public:
     bool move_available(Piece &gm_piece, Board &gm_board);
     void input_handle(char op, Piece &gm_piece, Board &gm_board, bool &flag, bool &pause, bool &block_botton);
     bool generate_new_piece(int &next_block_type);
-    int cal_game_board_pos_x(int x);
-    int cal_game_board_pos_y(int y);
+    int cal_gameBoard_pos_x(int x);
+    int cal_gameBoard_pos_y(int y);
 
     void pause_handle();
     void pause_symbol();
     void pause_symbol_clear();
 
     void update_board_from_piece(Board &gm_board);
-    void draw_piece_block_set(block_set piece_block_set, int color);
-    void clear_piece_block_set(block_set piece_block_set);
+    void draw_piece_blockSet(blockSet piece_blockSet, int color);
+    void clear_piece_blockSet(blockSet piece_blockSet);
     void eliminate_board_block();
     void redraw_the_board();
 

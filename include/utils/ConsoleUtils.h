@@ -1,11 +1,11 @@
 #pragma once
 #include <string>
 
-struct canvas_size{
+struct CanvasSize{
     int xlen, ylen;
 };
 
-struct position{
+struct Position{
     int x, y;
 };
 
@@ -28,17 +28,17 @@ enum Color {
     WHITE = 15
 };
 
-void show_cursor(bool show);
-void cursor_move(int x, int y);
-void paint_info(int x, int y, std::string info, int color);
-void paint_info(int x, int y, int info, int color);
-void paint_info(int x, int y, std::string info, int color, int delay_time);
-canvas_size get_console_size();
-void wait_until_kbhit();
-void clear_buffer();
+void showCursor(bool show);
+void cursorMove(int x, int y);
+void paintInfo(int x, int y, std::string info, int color);
+void paintInfo(int x, int y, int info, int color);
+void paintInfo(int x, int y, std::string info, int color, int delay_time);
+CanvasSize getConsoleSize();
+void waitUntilKbhit();
+void clearBuffer();
 bool keyboardHit();
 void clear(int delayTime = 0);
 
-void enable_mouse_input();
-void forbid_mouse_input();
-position get_mouse_position();
+void enableMouseInput();
+void forbidMouseInput();
+Position getMousePosition();

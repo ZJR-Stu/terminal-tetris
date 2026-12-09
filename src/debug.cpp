@@ -4,11 +4,11 @@
 #include <windows.h>
 
 int main(){
-    clear_logs(get_filepath("DebugLogs"));
+    clearLogs(getFilepath("DebugLogs"));
 
     SetConsoleOutputCP(CP_UTF8);
 
-    IniFile inif(get_filepath("KeyboardConfig"));
+    IniFile inif(getFilepath("KeyboardConfig"));
 
     // system("pause");
     return 0;

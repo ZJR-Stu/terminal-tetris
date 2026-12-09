@@ -27,5 +27,5 @@ public:
     void go_down();
     void go_up();
     int report_type();
-    block_set report_block_pos();
+    blockSet report_block_pos();
 };

@@ -8,17 +8,18 @@ const int BOARD_Y = 20;
 
 const int score_pos[2] = {42, 16};
 
+struct blockSet;
+
 class Board
 {
 private:
     int grid[10][20];
 
-
 public:
     void init_board();
     Board();
 
-    bool operation_available(block_set new_block_set);
+    bool operation_available(blockSet new_blockSet);
     void draw_board(int x, int y);
     void draw_block(int x, int y, int color);
     void clear_block(int x, int y);
@@ -31,5 +32,5 @@ public:
     void report_grid_in_logs(std::string file_path);
 };
 
-canvas_size get_board_size();
-canvas_size get_game_position();
+CanvasSize get_board_size();
+CanvasSize get_gamePosition();
