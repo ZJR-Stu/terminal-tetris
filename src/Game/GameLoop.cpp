@@ -155,7 +155,7 @@ void Game::update_game(bool &block_botton, bool &changed_flag){
 }
 
 //处理键盘输入
-void Game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pause, bool &block_botton){
+void Game::keyboard_input(Piece& gm_piece, Board& gm_board, bool &flag, bool &pause, bool &block_botton){
     if(_kbhit()){
         char op = (char)_getch();
         input_handle(op, gm_piece, gm_board, flag, pause, block_botton);
@@ -163,12 +163,12 @@ void Game::keyboard_input(piece& gm_piece, board& gm_board, bool &flag, bool &pa
     return;
 }
 
-bool Game::move_available(piece& gm_piece, board& gm_board){
+bool Game::move_available(Piece& gm_piece, Board& gm_board){
     return gm_board.operation_available(gm_piece.report_block_pos());
 }
 
 //接受来自keyboard_input()传入的键盘输入信息，对信息做出判断
-void Game::input_handle(char op, piece &gm_piece, board &gm_board, bool &flag, bool &pause, bool &block_botton){
+void Game::input_handle(char op, Piece &gm_piece, Board &gm_board, bool &flag, bool &pause, bool &block_botton){
     /*
     //判断用哪个键盘配置文件
     std::string section_name;
@@ -277,7 +277,7 @@ int Game::cal_game_board_pos_y(int y){
 }
 
 //将piece同步至board
-void Game::update_board_from_piece(board &gm_board){
+void Game::update_board_from_piece(Board &gm_board){
     block_set tmp_block_set = game_piece.report_block_pos();
     for (int i = 0; i < 4; i++){
         gm_board.update_info(tmp_block_set.block_pos[i][0], tmp_block_set.block_pos[i][1], game_piece.color);

@@ -3,7 +3,7 @@
 
 const int TYPE_OF_PIECE = 7;
 
-class piece
+class Piece
 {
 private:
     int type;//长条:0, T形:1, 方块:2, Z形:3, S形:4, 7形: 5, 厂形:6 
@@ -18,7 +18,7 @@ public:
     bool move;
     int color;
 
-    piece();
+    Piece();
 
     void create_new_piece(int block_type, int posx, int posy);
     void rotate(int num);

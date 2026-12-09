@@ -23,8 +23,8 @@ public:
     canvas_size game_board_size;
     canvas_size console_size;
     canvas_size game_position;
-    board game_board;
-    piece game_piece;
+    Board game_board;
+    Piece game_piece;
     int start_x, start_y;
     clock_t last_update_time;
     clock_t timer;
@@ -36,9 +36,9 @@ public:
     int get_down_delay_time(int score);
     void update_game(bool &block_botton, bool &changed_flag);
 
-    void keyboard_input(piece &gm_piece, board &gm_board, bool &flag, bool &pause, bool &block_botton);
-    bool move_available(piece &gm_piece, board &gm_board);
-    void input_handle(char op, piece &gm_piece, board &gm_board, bool &flag, bool &pause, bool &block_botton);
+    void keyboard_input(Piece &gm_piece, Board &gm_board, bool &flag, bool &pause, bool &block_botton);
+    bool move_available(Piece &gm_piece, Board &gm_board);
+    void input_handle(char op, Piece &gm_piece, Board &gm_board, bool &flag, bool &pause, bool &block_botton);
     bool generate_new_piece(int &next_block_type);
     int cal_game_board_pos_x(int x);
     int cal_game_board_pos_y(int y);
@@ -47,7 +47,7 @@ public:
     void pause_symbol();
     void pause_symbol_clear();
 
-    void update_board_from_piece(board &gm_board);
+    void update_board_from_piece(Board &gm_board);
     void draw_piece_block_set(block_set piece_block_set, int color);
     void clear_piece_block_set(block_set piece_block_set);
     void eliminate_board_block();

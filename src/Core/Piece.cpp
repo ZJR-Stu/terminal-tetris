@@ -1,7 +1,7 @@
 #include "core/Piece.h"
 #include "utils/ConsoleUtils.h"
 
-void piece::init_block(int block_type){
+void Piece::init_block(int block_type){
     if(block_type == 0){ //长条形
         rotate_type = 2;
 
@@ -122,11 +122,11 @@ void piece::init_block(int block_type){
     }
 }
 
-piece::piece(): move(false) {
+Piece::Piece(): move(false) {
     return;
 }
 
-void piece::create_new_piece(int block_type, int posx, int posy){
+void Piece::create_new_piece(int block_type, int posx, int posy){
     type = block_type;
     init_block(block_type);
     pos[0] = posx;
@@ -135,27 +135,27 @@ void piece::create_new_piece(int block_type, int posx, int posy){
     move = true;
 }
 
-void piece::rotate(int num){
+void Piece::rotate(int num){
     rotate_type_num = (rotate_type_num + num) % rotate_type;
 }
 
-void piece::go_left(){
+void Piece::go_left(){
     pos[0]--;
 }
 
-void piece::go_right(){
+void Piece::go_right(){
     pos[0]++;
 }
 
-void piece::go_down(){
+void Piece::go_down(){
     pos[1]++;
 }
 
-void piece::go_up(){
+void Piece::go_up(){
     pos[1]--;
 }
 
-block_set piece::report_block_pos(){
+block_set Piece::report_block_pos(){
     block_set tmp;
     tmp.block_pos[0][0] = pos[0], tmp.block_pos[0][1] = pos[1];
     for (int i = 0; i < 3; i++){
@@ -165,6 +165,6 @@ block_set piece::report_block_pos(){
     return tmp;
 }
 
-int piece::report_type(){
+int Piece::report_type(){
     return type;
 }

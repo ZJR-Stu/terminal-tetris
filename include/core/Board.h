@@ -8,7 +8,7 @@ const int BOARD_Y = 20;
 
 const int score_pos[2] = {42, 16};
 
-class board
+class Board
 {
 private:
     int grid[10][20];
@@ -16,7 +16,7 @@ private:
 
 public:
     void init_board();
-    board();
+    Board();
 
     bool operation_available(block_set new_block_set);
     void draw_board(int x, int y);

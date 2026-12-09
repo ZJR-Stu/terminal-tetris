@@ -5,19 +5,19 @@
 #include "config/KeyboardConfig.h"
 
 //初始化board
-void board::init_board(){
+void Board::init_board(){
     for (int i = 0; i < 10; i++)
         for (int j = 0; j < 20; j++)
             grid[i][j] = 0;
 }
 
 //创建board类
-board::board(){
+Board::Board(){
     init_board();
 }
 
 //判断当前操作是否合法
-bool board::operation_available(block_set new_block_set){
+bool Board::operation_available(block_set new_block_set){
     for (int i = 0; i < 4; i++){
         if (new_block_set.block_pos[i][0] < 0)
             return false;
@@ -36,7 +36,7 @@ bool board::operation_available(block_set new_block_set){
 }
 
 //从(x,y)处开始绘制游戏面板
-void board::draw_board(int x, int y) {
+void Board::draw_board(int x, int y) {
     show_cursor(false); 
     
     std::ifstream file(get_filepath("BoardInfo"));
@@ -84,24 +84,24 @@ canvas_size get_game_position(){
 }
 
 //在终端(x,y)处以color颜色(背景颜色)绘制方块
-void board::draw_block(int x, int y, int color){
+void Board::draw_block(int x, int y, int color){
     paint_info(x, y, "  ", color*16);
     return;
 }
 
 //清除终端(x,y)处的方块
-void board::clear_block(int x, int y){
-    board::draw_block(x, y, BLACK);
+void Board::clear_block(int x, int y){
+    Board::draw_block(x, y, BLACK);
 }
 
 //更新面板(x,y)处的信息
-void board::update_info(int x, int y, int color){
+void Board::update_info(int x, int y, int color){
     grid[x][y] = color;
     return;
 }
 
 //检查第column列是否全部被填满
-bool board::whole_row_have_block(int row){
+bool Board::whole_row_have_block(int row){
     bool flag = true;
     for (int i = 0; i < 10; i++){
         flag = flag && (grid[i][row] != 0);
@@ -110,7 +110,7 @@ bool board::whole_row_have_block(int row){
 }
 
 //将from_row数据赋值到to_row
-void board::update_board_by_row(int from_row, int to_row){
+void Board::update_board_by_row(int from_row, int to_row){
     for (int i = 0; i < 10; i++){
         grid[i][to_row] = grid[i][from_row];
     }
@@ -118,12 +118,12 @@ void board::update_board_by_row(int from_row, int to_row){
 }
 
 //返回(x,y)方块的颜色
-int board::report_block_color(int x, int y){
+int Board::report_block_color(int x, int y){
     return grid[x][y];
 }
 
 //在日志中写下grid的情况
-void board::report_grid_in_logs(std::string file_path){
+void Board::report_grid_in_logs(std::string file_path){
     std::ofstream file(file_path, std::ios::app);
     if (file.is_open()) {
         file << get_system_time() << std::endl;
