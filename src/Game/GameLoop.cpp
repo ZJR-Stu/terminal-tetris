@@ -22,6 +22,7 @@ void Game::init(){
     last_update_time = 0;
     timer = 0;
     m_score = 0;
+    game_board.init_board();
 }
 
 //Game类生成函数

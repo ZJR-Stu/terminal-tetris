@@ -19,19 +19,19 @@ void game_start(){
     clear();
 
     //输出游戏开场介绍
-    output_start_info(new_game.console_size.xlen / 2);
+    output_start_info(new_game.getConsoleSize().xlen / 2);
     clear(20);
 
     //监测console大小以使得用户调整
     bool flag = true;
     while (flag){
         new_game.init();
-        flag = adjust_terminal_size(new_game.console_size, new_game.game_board_size);
+        flag = adjust_terminal_size(new_game.getConsoleSize(), new_game.getGameBoardSize());
     }
-    note_not_to_adjust_console(new_game.console_size.xlen / 2);
+    note_not_to_adjust_console(new_game.getConsoleSize().xlen / 2);
 
     //初始化菜单和面板
-    menu_init(new_game.start_x, new_game.start_y, new_game.console_size.xlen / 2);
+    menu_init(new_game.getStartX(), new_game.getStartY(), new_game.getConsoleSize().xlen / 2);
     Button level(6, "Level setting", DARK_GRAY);
     Button help(11, "Help", WHITE);
     Button start_game(16, "Start the Game", WHITE);
@@ -58,9 +58,8 @@ void game_start(){
 
             new_game.game_loop();
             new_game.init();
-            new_game.game_board.init_board();
 
-            menu_init(new_game.start_x, new_game.start_y, new_game.console_size.xlen / 2);
+            menu_init(new_game.getStartX(), new_game.getStartY(), new_game.getConsoleSize().xlen / 2);
             level.draw_on_menu();
             help.draw_on_menu();
             start_game.draw_on_menu();

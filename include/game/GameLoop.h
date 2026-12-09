@@ -17,9 +17,7 @@ enum Operation{
     PAUSE = 5,
 };
 
-class Game
-{
-public:
+class Game {
     canvas_size game_board_size;
     canvas_size console_size;
     canvas_size game_position;
@@ -31,7 +29,14 @@ public:
     int m_score;
     bool running;
 
+public:
     void init();
+
+    canvas_size getGameBoardSize() const { return game_board_size; }
+    canvas_size getConsoleSize() const { return console_size; }
+    canvas_size getGamePosition() const { return game_position; }
+    int getStartX() const { return start_x; }
+    int getStartY() const { return start_y; }
 
     int get_down_delay_time(int score);
     void update_game(bool &block_botton, bool &changed_flag);
